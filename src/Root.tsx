@@ -42,6 +42,11 @@ import { FPS as REVENUE_FPS } from "./compositions/ValleyRevenue/script";
 import { FPS as BRO_FPS } from "./compositions/ValleyBro/script";
 import { FPS as BALLS_FPS } from "./compositions/ValleyBalls/script";
 import { FPS as RUSS_FPS } from "./compositions/ValleyRuss/script";
+import { FPS as SERVERS_FPS } from "./compositions/ValleyServers/script";
+import { FPS as YOKO_FPS } from "./compositions/ValleyYoko/script";
+import { FPS as NICKNAME_FPS } from "./compositions/ValleyNickname/script";
+import { FPS as NOTFRIENDS_FPS } from "./compositions/ValleyNotFriends/script";
+import { FPS as APPLEMAPS_FPS } from "./compositions/ValleyAppleMaps/script";
 import {
   BeekeeperKong,
   TITLE_CARD_FRAMES,
@@ -1239,6 +1244,143 @@ const opacity = interpolate(
           outroFrames: 60,
           subscribeLabel: "SUBSCRIBE",
           musicFile: "russ-music.mp3",
+          musicVolume: 0.055,
+          musicPeakVolume: 0.11,
+        }}
+        calculateMetadata={loadValleyClips}
+      />
+
+      {/* «Горящие серверы» — «Кремниевая долина» s02e10: трансляция лезет к 300 тысячам
+          зрителей, серверы Гилфойла горят, Джаред читает инструкцию к огнетушителю.
+          Сборка: `npm run track -- ValleyServers` → `npm run cut -- ValleyServers`. */}
+      <Composition
+        id="ValleyServers"
+        component={ValleyAuction}
+        durationInFrames={Math.round(44 * SERVERS_FPS)}
+        fps={SERVERS_FPS}
+        width={FORMAT.width}
+        height={FORMAT.height}
+        defaultProps={{
+          clips: [] as ValleyClip[],
+          clipsFile: "clips/ValleyServers/clips.json",
+          audioFile: "clips/ValleyServers/audio.m4a",
+          accent: "#38e07b",
+          showCaptions: true,
+          videoScale: 1,
+          videoShiftY: 0,
+          outroFrames: 60,
+          subscribeLabel: "SUBSCRIBE",
+          musicFile: "servers-music.mp3",
+          musicVolume: 0.05,
+          musicPeakVolume: 0.1,
+        }}
+        calculateMetadata={loadValleyClips}
+      />
+
+      {/* «Нам нужна Йоко» — «Кремниевая долина» s02e04: Джаред за найм женщин, «мы как
+          Битлз», «Я не женщина-программист. Я программист».
+          Сборка: `npm run track -- ValleyYoko` → `npm run cut -- ValleyYoko`. */}
+      <Composition
+        id="ValleyYoko"
+        component={ValleyAuction}
+        durationInFrames={Math.round(91 * YOKO_FPS)}
+        fps={YOKO_FPS}
+        width={FORMAT.width}
+        height={FORMAT.height}
+        defaultProps={{
+          clips: [] as ValleyClip[],
+          clipsFile: "clips/ValleyYoko/clips.json",
+          audioFile: "clips/ValleyYoko/audio.m4a",
+          accent: "#38e07b",
+          showCaptions: true,
+          videoScale: 1,
+          videoShiftY: 0,
+          outroFrames: 60,
+          subscribeLabel: "SUBSCRIBE",
+          musicFile: "yoko-music.mp3",
+          musicVolume: 0.045,
+          musicPeakVolume: 0.09,
+        }}
+        calculateMetadata={loadValleyClips}
+      />
+
+      {/* «Мы не друзья» — «Кремниевая долина» s02e04: инструктаж о недопустимых
+          словах, «Это не шутка. Мы не друзья», панч «Видите? Оборжаться».
+          Первая половина бывшего ValleyNickname.
+          Сборка: `npm run cut -- ValleyNotFriends`. */}
+      <Composition
+        id="ValleyNotFriends"
+        component={ValleyAuction}
+        durationInFrames={Math.round(32 * NOTFRIENDS_FPS)}
+        fps={NOTFRIENDS_FPS}
+        width={FORMAT.width}
+        height={FORMAT.height}
+        defaultProps={{
+          clips: [] as ValleyClip[],
+          clipsFile: "clips/ValleyNotFriends/clips.json",
+          audioFile: "clips/ValleyNotFriends/audio.m4a",
+          accent: "#38e07b",
+          showCaptions: true,
+          videoScale: 1,
+          videoShiftY: 0,
+          outroFrames: 60,
+          subscribeLabel: "SUBSCRIBE",
+          musicFile: "nickname-music.mp3",
+          musicVolume: 0.055,
+          musicPeakVolume: 0.11,
+        }}
+        calculateMetadata={loadValleyClips}
+      />
+
+      {/* «Подружка по прозвищу» — «Кремниевая долина» s02e04: правило «не обижать»,
+          вопрос Карлы про подругу и колбэк на кухне через пять минут серии
+          («Никаких пиздюлек», «О-Джей — оригинальный Джаред»).
+          Сборка: `npm run track -- ValleyNickname` → `npm run cut -- ValleyNickname`. */}
+      <Composition
+        id="ValleyNickname"
+        component={ValleyAuction}
+        durationInFrames={Math.round(65 * NICKNAME_FPS)}
+        fps={NICKNAME_FPS}
+        width={FORMAT.width}
+        height={FORMAT.height}
+        defaultProps={{
+          clips: [] as ValleyClip[],
+          clipsFile: "clips/ValleyNickname/clips.json",
+          audioFile: "clips/ValleyNickname/audio.m4a",
+          accent: "#38e07b",
+          showCaptions: true,
+          videoScale: 1,
+          videoShiftY: 0,
+          outroFrames: 60,
+          subscribeLabel: "SUBSCRIBE",
+          musicFile: "nickname-music.mp3",
+          musicVolume: 0.055,
+          musicPeakVolume: 0.11,
+        }}
+        calculateMetadata={loadValleyClips}
+      />
+
+      {/* «Как Apple Maps» — «Кремниевая долина» s02e06: фокус-группа хоронит телефон
+          Hooli на «Ядре», Гэвин за стеклом.
+          Сборка: `npm run track -- ValleyAppleMaps` → `npm run cut -- ValleyAppleMaps`. */}
+      <Composition
+        id="ValleyAppleMaps"
+        component={ValleyAuction}
+        durationInFrames={Math.round(87 * APPLEMAPS_FPS)}
+        fps={APPLEMAPS_FPS}
+        width={FORMAT.width}
+        height={FORMAT.height}
+        defaultProps={{
+          clips: [] as ValleyClip[],
+          clipsFile: "clips/ValleyAppleMaps/clips.json",
+          audioFile: "clips/ValleyAppleMaps/audio.m4a",
+          accent: "#38e07b",
+          showCaptions: true,
+          videoScale: 1,
+          videoShiftY: 0,
+          outroFrames: 60,
+          subscribeLabel: "SUBSCRIBE",
+          musicFile: "applemaps-music.mp3",
           musicVolume: 0.055,
           musicPeakVolume: 0.11,
         }}

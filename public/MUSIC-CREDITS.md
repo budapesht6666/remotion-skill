@@ -512,3 +512,63 @@ Music: "Funkorama" by Kevin MacLeod (incompetech.com)
 Licensed under Creative Commons: By Attribution 4.0
 https://creativecommons.org/licenses/by/4.0/
 ```
+
+## servers-music.mp3 — используется в композиции `ValleyServers`
+
+- **Трек:** «Hitman»
+- **Автор:** Kevin MacLeod (incompetech.com)
+- **Лицензия:** Creative Commons Attribution 4.0 (CC BY 4.0)
+- **Источник:** https://incompetech.com/music/royalty-free/mp3-royaltyfree/Hitman.mp3
+
+Тягучее шпионское нагнетание под пожар в серверной и счётчик зрителей. Разрыв низ/речь 9.9 дБ.
+
+```
+Music: "Hitman" by Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0
+https://creativecommons.org/licenses/by/4.0/
+```
+
+## yoko-music.mp3 — используется в композиции `ValleyYoko`
+
+- **Трек:** «Pixel Peeker Polka - faster»
+- **Автор:** Kevin MacLeod (incompetech.com)
+- **Лицензия:** Creative Commons Attribution 4.0 (CC BY 4.0)
+- **Источник:** https://incompetech.com/music/royalty-free/mp3-royaltyfree/Pixel%20Peeker%20Polka%20-%20faster.mp3
+
+Комичная полька под Джареда, который «за женщин в команде». Разрыв низ/речь 9.1 дБ.
+
+```
+Music: "Pixel Peeker Polka - faster" by Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0
+https://creativecommons.org/licenses/by/4.0/
+```
+
+## nickname-music.mp3 — используется в композиции `ValleyNickname`
+
+- **Трек:** «Airport Lounge»
+- **Автор:** Kevin MacLeod (incompetech.com)
+- **Лицензия:** Creative Commons Attribution 4.0 (CC BY 4.0)
+- **Источник:** https://incompetech.com/music/royalty-free/mp3-royaltyfree/Airport%20Lounge.mp3
+
+Лаунж «как в лифте» под корпоративный инструктаж о недопустимых словах. Разрыв низ/речь 8.9 дБ.
+
+```
+Music: "Airport Lounge" by Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0
+https://creativecommons.org/licenses/by/4.0/
+```
+
+## applemaps-music.mp3 — используется в композиции `ValleyAppleMaps`
+
+- **Трек:** «Easy Lemon»
+- **Автор:** Kevin MacLeod (incompetech.com)
+- **Лицензия:** Creative Commons Attribution 4.0 (CC BY 4.0)
+- **Источник:** https://incompetech.com/music/royalty-free/mp3-royaltyfree/Easy%20Lemon.mp3
+
+Образцовая «корпоративная» подложка под фокус-группу, которая хоронит новый телефон Hooli. Разрыв низ/речь 9.8 дБ.
+
+```
+Music: "Easy Lemon" by Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0
+https://creativecommons.org/licenses/by/4.0/
+```

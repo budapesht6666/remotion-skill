@@ -16,6 +16,10 @@ for n, s in enumerate(segs):
                 'text': s['text'].strip(), 'words': [{'w': w['word'], 's': round(w['start'], 3), 'e': round(w['end'], 3)} for w in ws]})
 for it in items:
     it['words'] = [w for w in it['words'] if not (t0 <= w['s'] < t1)]
+# Реплику, у которой вставка забрала все слова, удаляем: cut-clips для реплики без
+# слов раскладывает её text равномерно — в субтитр приехал бы старый turbo-вариант
+# той же фразы вторым экземпляром.
+items[:] = [it for it in items if it['words'] or it['id'] == after or not (t0 <= (it['start'] + it['end']) / 2 < t1)]
 i = next(j for j, it in enumerate(items) if it['id'] == after)
 items[i + 1:i + 1] = new
 json.dump(q, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
