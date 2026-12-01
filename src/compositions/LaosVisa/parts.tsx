@@ -22,7 +22,14 @@ const wobblyCircle = (cx: number, cy: number, r: number, seed: number) => {
 };
 
 /* ---------- Название ---------- */
-export const TitleScene: React.FC<{ art: string; dur: number }> = ({ art, dur }) => {
+export const TitleScene: React.FC<{ art: string; dur: number; title?: string; sub?: string; titleSize?: number; textLeft?: number }> = ({
+  art,
+  dur,
+  title = "Лаосская виза",
+  sub = "или Новые приключения Павлика",
+  titleSize = 150,
+  textLeft,
+}) => {
   const f = useCurrentFrame();
   const weave = useWeave(1);
   const z = interpolate(f, [0, dur], [1.04, 1.12]);
@@ -31,11 +38,11 @@ export const TitleScene: React.FC<{ art: string; dur: number }> = ({ art, dur })
   return (
     <AbsoluteFill style={{ background: C.paper, ...weave }}>
       <Img src={staticFile(art)} style={{ width: "100%", height: "100%", objectFit: "cover", transform: `scale(${z})` }} />
-      <div style={{ position: "absolute", top: 70, width: "100%", textAlign: "center" }}>
+      <div style={textLeft === undefined ? { position: "absolute", top: 70, width: "100%", textAlign: "center" } : { position: "absolute", top: 280, left: textLeft, width: 860, textAlign: "center" }}>
         <div
           style={{
             fontFamily: F.deco,
-            fontSize: 150,
+            fontSize: titleSize,
             color: C.brick,
             letterSpacing: 4,
             textShadow: `5px 5px 0 ${C.ink}`,
@@ -43,10 +50,10 @@ export const TitleScene: React.FC<{ art: string; dur: number }> = ({ art, dur })
             opacity: t1,
           }}
         >
-          Лаосская виза
+          {title}
         </div>
         <div style={{ fontFamily: F.title, fontSize: 64, color: C.ink, marginTop: -6, opacity: t2, transform: `translateY(${(1 - t2) * 30}px)` }}>
-          или Новые приключения Павлика
+          {sub}
         </div>
       </div>
       <FilmLook grain={0.12} vignette={0.35} scratches={0.3} />
@@ -100,12 +107,16 @@ export const IrisCard: React.FC<{
   radius: number;
   name: string;
   sub: string;
-}> = ({ src, face, radius, name, sub }) => {
+  /** горизонтальный кадр 1920x1080 на весь экран (face — в его пикселях) */
+  wide?: boolean;
+  /** подпись слева от лица (по умолчанию справа) */
+  side?: "left" | "right";
+}> = ({ src, face, radius, name, sub, wide, side = "right" }) => {
   const f = useCurrentFrame();
   const snap = interpolate(f, [0, 4], [0, 1], { ...clamp, easing: ease });
   // вертикаль 1080x1920 вписана по высоте: 607.5 x 1080, стоит левее центра
-  const k = H / 1920;
-  const left = 360;
+  const k = wide ? 1 : H / 1920;
+  const left = wide ? 0 : 360;
   const zoom = 1 + 0.18 * snap;
   const fx = left + face[0] * k;
   const fy = face[1] * k;
@@ -117,14 +128,18 @@ export const IrisCard: React.FC<{
     <AbsoluteFill style={{ background: C.ink, overflow: "hidden" }}>
       <Img src={staticFile(src)} style={{ position: "absolute", width: "100%", height: "100%", objectFit: "cover", filter: "blur(40px) brightness(0.45) sepia(0.6)", transform: "scale(1.2)" }} />
       <div style={{ position: "absolute", inset: 0, transform: `scale(${zoom})`, transformOrigin: `${fx}px ${fy}px` }}>
-        <Img src={staticFile(src)} style={{ position: "absolute", left, top: 0, height: H, width: 1080 * k, filter: SOVCOLOR }} />
+        <Img src={staticFile(src)} style={{ position: "absolute", left, top: 0, height: H, width: wide ? W : 1080 * k, filter: SOVCOLOR }} />
       </div>
       <AbsoluteFill style={{ background: dark, filter: "none" }} />
       <AbsoluteFill style={{ backdropFilter: undefined }} />
       <svg width={W} height={H} style={{ position: "absolute" }}>
         <path d={wobblyCircle(fx, fy, r + 10, boil(f))} stroke={C.cream} strokeWidth={7} fill="none" strokeLinecap="round" opacity={snap} />
         <path
-          d={`M${fx + r + 30},${fy - 20} C${fx + r + 160},${fy - 120} ${1010},${430} ${1090},${400}`}
+          d={
+            side === "left"
+              ? `M${fx - r - 20},${fy - 20} C${fx - r - 80},${fy - 120} ${720},${420} ${690},${400}`
+              : `M${fx + r + 30},${fy - 20} C${fx + r + 160},${fy - 120} ${1010},${430} ${1090},${400}`
+          }
           stroke={C.cream}
           strokeWidth={6}
           fill="none"
@@ -133,7 +148,7 @@ export const IrisCard: React.FC<{
           strokeLinecap="round"
         />
       </svg>
-      <div style={{ position: "absolute", left: 1110, top: 300, width: 760, color: C.cream }}>
+      <div style={{ position: "absolute", left: side === "left" ? 50 : 1110, top: 300, width: side === "left" ? 620 : 760, color: C.cream, textAlign: side === "left" ? "right" : "left" }}>
         <div style={{ fontFamily: F.hand, fontSize: 132, lineHeight: 1, opacity: tx, transform: `translateX(${(1 - tx) * 40}px)` }}>{name}</div>
         <div style={{ fontFamily: F.hand, fontSize: 60, lineHeight: 1.15, marginTop: 24, color: C.mustard, opacity: tx2 }}>{sub}</div>
       </div>
@@ -331,7 +346,13 @@ export const GradedStill: React.FC<{ src: string; split?: boolean; push?: number
 };
 
 /* ---------- Цитата из фильма в старом телевизоре ---------- */
-export const TvQuote: React.FC<{ quote: string; screen?: string; bg?: string; video?: string }> = ({ quote, screen, bg, video }) => {
+export const TvQuote: React.FC<{ quote: string; screen?: string; bg?: string; video?: string; film?: string }> = ({
+  quote,
+  screen,
+  bg,
+  video,
+  film = "«Кавказская пленница», 1966",
+}) => {
   const f = useCurrentFrame();
   const on = interpolate(f, [0, 6], [0, 1], clamp);
   return (
@@ -366,7 +387,7 @@ export const TvQuote: React.FC<{ quote: string; screen?: string; bg?: string; vi
           {quote}
         </span>
       </div>
-      <div style={{ position: "absolute", bottom: 22, right: 40, fontFamily: F.hand, fontSize: 44, color: C.ink, opacity: 0.85 }}>«Кавказская пленница», 1966</div>
+      <div style={{ position: "absolute", bottom: 22, right: 40, fontFamily: F.hand, fontSize: 44, color: C.ink, opacity: 0.85 }}>{film}</div>
       <FilmLook grain={0.1} vignette={0.4} scratches={0.1} />
     </AbsoluteFill>
   );

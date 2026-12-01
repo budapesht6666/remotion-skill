@@ -1,0 +1,22 @@
+{
+ "me": "me/lady_budda",
+ "voice": "Pavel v2 raw",
+ "model": "eleven_v4",
+ "tempo": 1.25,
+ "music": {
+  "duck": "C:/projects/claude/ArtCraft/channel/local/music/fluffing_a_duck.mp3",
+  "monkeys": "C:/projects/claude/ArtCraft/channel/local/music/monkeys_spinning_monkeys.mp3",
+  "snitch": "C:/projects/claude/ArtCraft/channel/local/music/sneaky_snitch.mp3",
+  "wholesome": "C:/projects/claude/ArtCraft/channel/local/music/wholesome.mp3",
+  "rag": "public/clips/LaosVisa/music/rag.mp3"
+ },
+ "live_text": {
+  "IMG_3344": "Приехали посетить богиню Гуанинь."
+ },
+ "sub_fix": {
+  "«А́ннап»": "Annap Coffee",
+  "«Аннап».": "Annap Coffee."
+ },
+ "gap": 0.4,
+ "tonemap": "zscale=tin=arib-std-b67:min=bt2020nc:pin=bt2020:rin=tv:t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p,eq=gamma=1.10,hue=s=0.85"
+}

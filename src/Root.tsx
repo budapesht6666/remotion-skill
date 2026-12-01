@@ -5,6 +5,8 @@ import { FORMAT, seconds } from "./lib/format";
 import { LaosStyle, LAOS_STYLE_FRAMES } from "./compositions/LaosVisa/LaosStyle";
 import { LaosThumb } from "./compositions/LaosVisa/LaosThumb";
 import { LaosVisa, type LaosVisaProps, type Timeline as LaosTimeline } from "./compositions/LaosVisa/LaosVisa";
+import { LadyBuddha, type LadyBuddhaProps, type Timeline as BuddhaTimeline } from "./compositions/LadyBuddha/LadyBuddha";
+import { BuddhaThumb } from "./compositions/LadyBuddha/BuddhaThumb";
 import { KineticText } from "./compositions/KineticText/KineticText";
 import { CaptionedVideo } from "./compositions/CaptionedVideo/CaptionedVideo";
 import { PixiScene } from "./compositions/PixiScene/PixiScene";
@@ -164,6 +166,14 @@ const loadLaosTimeline: CalculateMetadataFunction<LaosVisaProps> = async ({ prop
   const res = await fetch(staticFile("clips/LaosVisa/timeline.json"));
   if (!res.ok) return { durationInFrames: 60, props };
   const timeline = (await res.json()) as LaosTimeline;
+  return { durationInFrames: timeline.frames, props: { ...props, timeline } };
+};
+
+/** LadyBuddha: таймлайн и длина — из `python scripts/travel-build.py LadyBuddha`. */
+const loadBuddhaTimeline: CalculateMetadataFunction<LadyBuddhaProps> = async ({ props }) => {
+  const res = await fetch(staticFile("clips/LadyBuddha/timeline.json"));
+  if (!res.ok) return { durationInFrames: 60, props };
+  const timeline = (await res.json()) as BuddhaTimeline;
   return { durationInFrames: timeline.frames, props: { ...props, timeline } };
 };
 
@@ -1869,6 +1879,19 @@ const opacity = interpolate(
       />
       <Still id="LaosThumb" component={LaosThumb} width={1280} height={720} />
       <Composition id="LaosStyle" component={LaosStyle} durationInFrames={LAOS_STYLE_FRAMES} fps={30} width={1920} height={1080} />
+      {/* «Леди Будда, или Руссо туристо в сезон дождей» — выпуск 2 серии для @Tropinkin_travel, стиль «Бриллиантовой руки».
+          Сценарий: me/lady_budda/script.md, монтаж: me/lady_budda/edit.py. */}
+      <Composition
+        id="LadyBuddha"
+        component={LadyBuddha}
+        durationInFrames={60}
+        fps={30}
+        width={1920}
+        height={1080}
+        defaultProps={{ timeline: null } as LadyBuddhaProps}
+        calculateMetadata={loadBuddhaTimeline}
+      />
+      <Still id="BuddhaThumb" component={BuddhaThumb} width={1280} height={720} />
     </>
   );
 };
